@@ -5,18 +5,19 @@
 ## 步骤1:初始化
 在App.cs中 重写 OnStartup
 
+```csharp
 protected override void OnStartup(StartupEventArgs e)
 {
-
     //初始化UI Dispatcher
     Execute.InitializeWithDispatcher();
 }
+```
 
 ## 步骤2：使用
+```csharp
 //UI线程执行
-
 Execute.OnUIThread(() =>
 {
-
     //执行操作
 });
+```
