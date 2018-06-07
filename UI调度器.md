@@ -5,8 +5,10 @@
 步骤1:
 在App.cs中 重写 OnStartup
 
-`protected override void OnStartup(StartupEventArgs e)
+`
+protected override void OnStartup(StartupEventArgs e)
 {
    //初始化UI Dispatcher
    Execute.InitializeWithDispatcher();
-}`
+}
+`
