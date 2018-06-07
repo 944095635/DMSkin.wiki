@@ -2,9 +2,8 @@
 
 线程间操作无效：从不是创建控件XXXX的线程访问它
 
-**步骤1:初始化**
+# 步骤1:初始化
 在App.cs中 重写 OnStartup
-
 protected override void OnStartup(StartupEventArgs e)
 {
    //初始化UI Dispatcher
