@@ -15,11 +15,12 @@ protected override void OnStartup(StartupEventArgs e)
 
 ## 步骤2：使用
 ```csharp
-//UI线程执行
-Execute.OnUIThread(() =>
+//UI线程执行 
+Execute.OnUIThread(()=> 
 {
-    //执行操作
-});
+     //交给UI层去执行的东西,第二个参数代表是否阻塞线程等待UI层完成操作。
+
+},false);
 ```
 
 
