@@ -39,17 +39,19 @@ WindowStyle="None"
 # 2.沉浸标题栏 FitSystemWindow
 ![](https://raw.githubusercontent.com/944095635/DMSkin/master/Docs/Image/Title2.png)
 ```xml
+沉浸标题栏
 内容区域会延申至标题栏区域，内容区域会跟标题栏重叠。一般用于特殊的标题栏效果。此时位于标题栏的元素,
 必须要添加 WindowChrome.IsHitTestVisibleInChrome="True" 属性才能被点击 
 ```
-# 3.普通标题栏
+
 ![](https://raw.githubusercontent.com/944095635/DMSkin/master/Docs/Image/Title1.png)
 ```xml
+普通标题栏
 标题栏的内容为TitleContent，此时位于标题栏的元素,
 必须要添加 WindowChrome.IsHitTestVisibleInChrome="True" 属性才能被点击 
 ```
 
-# 4.详细属性
+# 3.详细属性
 ```xml
 SystemButtonBackground      //系统按钮背景色
 SystemButtonSize            //系统按钮大小
