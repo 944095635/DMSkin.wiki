@@ -1,5 +1,6 @@
 ## 1.默认标题栏的窗口
 自带默认标题栏的窗，内容区域不会跟标题栏重叠。
+![](https://raw.githubusercontent.com/944095635/DMSkin/master/Docs/Image/Title1.png)
 ```xml
 //设置窗口样式
 Style="{StaticResource DMSkinWindowStyle}"
