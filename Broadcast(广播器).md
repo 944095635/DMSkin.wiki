@@ -55,7 +55,7 @@ Broadcast.RegisterBroadcast<string, int>(BroadcastType.Data, (data, callBack) =>
 ## 3.双向通知广播(发布广播，并接受回传信息,适用于单个数据回传)
 ```csharp
 //推送广播
-int backId = Broadcast.PushBroadcast<string, int>(BroadcastType.Data, "给我你们的ID?");
+int backId = Broadcast.PushBroadcast<string, int>(BroadcastType.Data, "给我你ID?");
 
 //注册广播接收器X，回传Int数据
 Broadcast.RegisterBroadcast<string, int>(BroadcastType.Data, (data) =>
