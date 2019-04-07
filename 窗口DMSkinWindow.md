@@ -11,8 +11,7 @@ xmlns:DMSkin="clr-namespace:DMSkin;assembly=DMSkin.Window"
 public partial class MainWindow 
 {
 ```
-#### 3.导入样式
-(如果你不喜欢目前的窗口系统按钮，你可以跳过这个步骤，这时的窗口是一个完全空白的窗口，你可以自己添加系统按钮)
+#### 3.导入样式(如果你不喜欢目前的窗口系统按钮，你可以跳过这个步骤，这时的窗口是一个完全空白的窗口，你可以自己添加系统按钮)
 ```xml
 <ResourceDictionary Source="pack://application:,,,/DMSkin.Window;component/DMSkin.xaml" />
 Style="{StaticResource DMSkinWindowStyle}"
