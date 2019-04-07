@@ -11,18 +11,23 @@ xmlns:DMSkin="clr-namespace:DMSkin;assembly=DMSkin.Window"
 public partial class MainWindow 
 {
 ```
-#### 3.导入DMSkinWindow样式
+#### 3.导入样式（如果你不喜欢目前的窗口系统按钮，你可以跳过这个步骤，这时的窗口是一个完全空白的窗口）
 ```xml
 <ResourceDictionary Source="pack://application:,,,/DMSkin.Window;component/DMSkin.xaml" />
 Style="{StaticResource DMSkinWindowStyle}"
 ```
 
 #### 4.自定义窗口样式 或 使用DesignLibrary中的窗口样式
-如果你不喜欢目前的窗口系统按钮，你可以跳过这个步骤，这时的窗口是一个完全空白的窗口，你可以自己添加系统按钮
 ```xml
 你可以参考DMSkin.Window类库中DMSkin.Xaml中窗口样式写法，自己实现窗口样式。
 也可以使用DesignLibrary库中Window样式，例如AduDesign中的窗口样式。
 使用方式前两步骤同上方，第三步骤 修改为导入AduDesign 的资源字典，引用AduDesign中的WindowStyle
+```
+
+#### 5.圆角窗口(不推荐使用，窗口将失去系统动画)
+```xml
+AllowsTransparency="True"
+WindowStyle="None"
 ```
 
 ## 2.沉浸标题栏 FitSystemWindow
