@@ -1,30 +1,33 @@
 ## DMSkinWindow
+注意：系统阴影(如果用户关闭了窗口阴影,界面边界无法分辨，可以考虑使用Border增加窗口边框)
+我的电脑->此电脑->高级系统设置->性能->设置->√ 在窗口下显示阴影
+
 
 # 1.使用步骤
-#### 1.修改XAML中的根元素
+#### 1-1.修改XAML中的根元素
 ```xml
 <DMSkin:DMSkinWindow
 xmlns:DMSkin="clr-namespace:DMSkin;assembly=DMSkin.Window"
 ```
-#### 2.去除.cs文件中的继承
+#### 1-2.去除.cs文件中的继承
 ```csharp
 public partial class MainWindow 
 {
 ```
-#### 3.导入样式（如果你不喜欢目前的窗口系统按钮，你可以跳过这个步骤，这时的窗口是一个完全空白的窗口）
+#### 1-3.导入样式（如果你不喜欢目前的窗口系统按钮，你可以跳过这个步骤，这时的窗口是一个完全空白的窗口）
 ```xml
 <ResourceDictionary Source="pack://application:,,,/DMSkin.Window;component/DMSkin.xaml" />
 Style="{StaticResource DMSkinWindowStyle}"
 ```
 
-#### 4.自定义窗口样式 或 使用DesignLibrary中的窗口样式
+#### 1-4.自定义窗口样式 或 使用DesignLibrary中的窗口样式
 ```xml
 你可以参考DMSkin.Window类库中DMSkin.Xaml中窗口样式写法，自己实现窗口样式。
 也可以使用DesignLibrary库中Window样式，例如AduDesign中的窗口样式。
 使用方式前两步骤同上方，第三步骤 修改为导入AduDesign 的资源字典，引用AduDesign中的WindowStyle
 ```
 
-#### 5.圆角窗口(不推荐使用，窗口将失去系统动画)
+#### 1-5.圆角窗口(不推荐使用，窗口将失去系统动画)
 ```xml
 AllowsTransparency="True"
 WindowStyle="None"
