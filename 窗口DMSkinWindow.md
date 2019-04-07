@@ -11,10 +11,18 @@ xmlns:DMSkin="clr-namespace:DMSkin;assembly=DMSkin.Window"
 public partial class MainWindow 
 {
 ```
-#### 3.导入样式(如果你不喜欢目前的窗口系统按钮，你可以跳过这个步骤，这时的窗口是一个完全空白的窗口，你可以自己添加系统按钮)
+#### 3.导入DMSkinWindow样式
 ```xml
 <ResourceDictionary Source="pack://application:,,,/DMSkin.Window;component/DMSkin.xaml" />
 Style="{StaticResource DMSkinWindowStyle}"
+```
+
+#### 4.自定义窗口样式 或 使用DesignLibrary中的窗口样式
+如果你不喜欢目前的窗口系统按钮，你可以跳过这个步骤，这时的窗口是一个完全空白的窗口，你可以自己添加系统按钮
+```xml
+你可以参考DMSkin.Window类库中DMSkin.Xaml中窗口样式写法，自己实现窗口样式。
+也可以使用DesignLibrary库中Window样式，例如AduDesign中的窗口样式。
+使用方式前两步骤同上方，第三步骤 修改为导入AduDesign 的资源字典，引用AduDesign中的WindowStyle
 ```
 
 ## 2.沉浸标题栏 FitSystemWindow
@@ -26,7 +34,8 @@ Style="{StaticResource DMSkinWindowStyle}"
 ## 3.普通标题栏
 ![](https://raw.githubusercontent.com/944095635/DMSkin/master/Docs/Image/Title1.png)
 ```xml
-标题栏左侧的内容为TitleContent，标题栏右侧的内容为SystemContent（将放置在系统按钮区域）
+标题栏的内容为TitleContent，此时位于标题栏的元素,
+必须要添加 WindowChrome.IsHitTestVisibleInChrome="True" 属性才能被点击 
 ```
 
 ## 4.详细属性
@@ -39,7 +48,6 @@ SystemCloseButtonBackgroundHover //关闭按钮悬浮背景色
 
 CaptionHeight         //标题栏高度
 CaptionBackground     //标题栏背景色
-TitleContent          //左侧标题栏的内容
-SystemContent         //系统区域的内容
+TitleContent          //标题栏的内容
 FitSystemWindow       //沉浸式标题栏
 ```
