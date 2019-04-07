@@ -35,7 +35,7 @@ Broadcast.PushBroadcast(BroadcastType.Data, "Hello world");
 Broadcast.UninstallBroadcast(BroadcastType.Data);
 ```
 
-## 2.双向通知广播(发布广播，并发布回传通道)
+## 2.双向通知广播(发布广播，并发布回传通道，适用于多个数据回传)
 ```csharp
 //推送广播
 Broadcast.PushBroadcast<string,int>(BroadcastType.Data, "给我你们的ID?",(value)=> 
