@@ -3,6 +3,8 @@
 
 开启窗口阴影:我的电脑->此电脑->高级系统设置->性能->设置->√ 在窗口下显示阴影
 
+项目中 DMSkin.WindowNET40 代表支持 .Net Framework 3.5 / 4.0
+项目中 DMSkin.WindowNET45 代表支持 .Net Framework 4.5 +
 
 # 1.使用步骤
 #### 1-1.修改XAML中的根元素
