@@ -2,9 +2,9 @@
 
 你可以在任何类中注册广播，也可以在任何类中推送这个广播，注册接收器的地方都会收到广播。
 
-# 单项通知广播(适用于单项多播通知)
+## 1.单项通知广播(适用于单项多播通知)
 
-## 步骤1:初始化
+#### 步骤1:初始化
 在App.cs中 重写 OnStartup
 ```csharp
 protected override void OnStartup(StartupEventArgs e)
@@ -14,7 +14,7 @@ protected override void OnStartup(StartupEventArgs e)
 }
 ```
 
-## 步骤2:在你需要广播通知的地方注册广播接收器
+#### 步骤2:在你需要广播通知的地方注册广播接收器
 ```csharp
 //注册广播通知
 Broadcast.RegisterBroadcast<string>(BroadcastType.Data,(data)=> 
@@ -23,19 +23,19 @@ Broadcast.RegisterBroadcast<string>(BroadcastType.Data,(data)=>
 });
 ```
 
-## 步骤3:推送广播消息
+#### 步骤3:推送广播消息
 ```csharp
 //推送广播
 Broadcast.PushBroadcast(BroadcastType.Data, "Hello world");
 ```
 
-## 步骤4:卸载广播接收器
+#### 步骤4:卸载广播接收器
 ```csharp
 //卸载广播接收器
 Broadcast.UninstallBroadcast(BroadcastType.Data);
 ```
 
-# 双向通知广播(发布广播，并发布回传通道)
+## 2.双向通知广播(发布广播，并发布回传通道)
 ```csharp
 //推送广播
 Broadcast.PushBroadcast<string,int>(BroadcastType.Data, "给我你们的ID?",(value)=> 
@@ -52,7 +52,7 @@ Broadcast.RegisterBroadcast<string, int>(BroadcastType.Data, (data, callBack) =>
 });
 ```
 
-# 双向通知广播(发布广播，并接受回传信息,适用于单个数据回传)
+## 3.双向通知广播(发布广播，并接受回传信息,适用于单个数据回传)
 ```csharp
 //推送广播
 int backId = Broadcast.PushBroadcast<string, int>(BroadcastType.Data, "给我你们的ID?");
