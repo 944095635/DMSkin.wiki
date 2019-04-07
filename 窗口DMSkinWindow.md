@@ -1,36 +1,47 @@
 ## DMSkinWindow
 
-#### 1.沉浸标题栏
+## 1.使用步骤
+#### 1.修改XAML中的根元素
+```xml
+<DMSkin:DMSkinWindow
+xmlns:DMSkin="clr-namespace:DMSkin;assembly=DMSkin.Window"
+```
+#### 2.去除.cs文件中的继承
+```csharp
+public partial class MainWindow 
+{
+```
+#### 3.导入样式(如果你不喜欢目前的窗口系统按钮，你可以跳过这个步骤，这时的窗口是一个完全空白的窗口，你可以自己添加系统按钮)
+```xml
+<ResourceDictionary Source="pack://application:,,,/DMSkin.Window;component/DMSkin.xaml" />
+Style="{StaticResource DMSkinWindowStyle}"
+```
+
+## 2.沉浸标题栏 FitSystemWindow
 ![](https://raw.githubusercontent.com/944095635/DMSkin/master/Docs/Image/Title2.png)
 ```xml
-FitSystemWindow="True"
 -内容区域会延申至标题栏区域，内容区域会跟标题栏重叠。
 一般用于特殊的标题栏效果。此时位于标题栏的元素,
 必须要添加 WindowChrome.IsHitTestVisibleInChrome="True" 属性才能被点击 
 ```
-#### 2.普通标题栏
+## 3.普通标题栏
 ![](https://raw.githubusercontent.com/944095635/DMSkin/master/Docs/Image/Title1.png)
 ```xml
-FitSystemWindow="False"
 //标题栏左侧的内容为TitleContent
 //标题栏右侧的内容为SystemContent（将放置在系统按钮区域）
 ```
 
-
+## 4.详细属性
 ```xml
-//设置窗口样式
-Style="{StaticResource DMSkinWindowNoTitleStyle}"
-//设置标题栏高度
-CaptionHeight="50"
-//不要设置标题栏背景色
-//内容区域应该和顶部设置距离
-Margin="0,50,0,0"
+SystemButtonBackground      //系统按钮背景色
+SystemButtonSize            //系统按钮大小
+SystemButtonForeground      //系统按钮前景色
+SystemButtonBackgroundHover //系统按钮悬浮背景色
+SystemCloseButtonBackgroundHover //关闭按钮悬浮背景色
 
-//设置窗口样式
-Style="{StaticResource DMSkinWindowStyle}"
-//设置标题栏高度
-CaptionHeight="50"
-//设置标题栏背景色
-CaptionBackground="{StaticResource ThemeColor}"
-
+CaptionHeight         //标题栏高度
+CaptionBackground     //标题栏背景色
+TitleContent          //左侧标题栏的内容
+SystemContent         //系统区域的内容
+FitSystemWindow       //沉浸式标题栏
 ```
