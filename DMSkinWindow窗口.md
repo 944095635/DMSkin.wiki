@@ -54,11 +54,11 @@ WindowStyle="None"
 
 # 3.详细属性
 ```xml
-SystemButtonBackground      //系统按钮背景色
+SystemButtonColor           //系统按钮背景色
 SystemButtonSize            //系统按钮大小
 SystemButtonForeground      //系统按钮前景色
-SystemButtonBackgroundHover //系统按钮悬浮背景色
-SystemCloseButtonBackgroundHover //关闭按钮悬浮背景色
+SystemButtonOverColor       //系统按钮悬浮背景色
+SystemButtonCloseOverColor  //关闭按钮悬浮背景色
 
 CaptionHeight         //标题栏高度
 CaptionBackground     //标题栏背景色
