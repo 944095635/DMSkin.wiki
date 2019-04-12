@@ -17,7 +17,7 @@ protected override void OnStartup(StartupEventArgs e)
 #### 步骤2:在你需要广播通知的地方注册广播接收器
 ```csharp
 //注册广播通知
-Broadcast.RegisterBroadcast<string>(BroadcastType.Data,(data)=> 
+Broadcast.RegisterBroadcast<string>(Type,(data)=> 
 {
     System.Console.WriteLine($"收到广播:{data}");
 });
@@ -26,13 +26,13 @@ Broadcast.RegisterBroadcast<string>(BroadcastType.Data,(data)=>
 #### 步骤3:推送广播消息
 ```csharp
 //推送广播
-Broadcast.PushBroadcast(BroadcastType.Data, "Hello world");
+Broadcast.PushBroadcast(Type, "Hello world");
 ```
 
 #### 步骤4:卸载广播接收器
 ```csharp
 //卸载广播接收器
-Broadcast.UninstallBroadcast(BroadcastType.Data);
+Broadcast.UninstallBroadcast(Type);
 ```
 ## 2.单向通知广播(推送函数)
 ```csharp
@@ -46,19 +46,20 @@ Broadcast.RegisterBroadcast<Action>(Type, (action) =>
 Broadcast.RegisterBroadcast<Action>(Type, ()=>
 {
     //需要推送的函数
+    MessageBox.Show("Test");
 });
 ```
 
 ## 3.双向广播(发布广播，并发布回传通道，适用于多个数据回传)
 ```csharp
 //推送广播
-Broadcast.PushBroadcast<string,int>(BroadcastType.Data, "给我你们的ID?",(value)=> 
+Broadcast.PushBroadcast<string,int>(Type, "给我你们的ID?",(value)=> 
 {
      System.Console.WriteLine($"收到订阅者消息:{value}");
 });
 
 //注册广播接收器X，当前接收器的ID为X
-Broadcast.RegisterBroadcast<string, int>(BroadcastType.Data, (data, callBack) =>
+Broadcast.RegisterBroadcast<string, int>(Type, (data, callBack) =>
 {
    System.Console.WriteLine($"收到广播:{data}");
    //回发消息,数据类型为int
