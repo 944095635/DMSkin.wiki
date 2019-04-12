@@ -37,16 +37,16 @@ Broadcast.UninstallBroadcast(Type);
 ## 2.单向通知广播(推送函数,可以利用`Action<T>`实现3中的回调函数)
 ```csharp
 //注册广播接收器
-Broadcast.RegisterBroadcast<Action>(Type, ()=>
+Broadcast.RegisterBroadcast<Action>("T", (action) =>
 {
-    //需要推送的函数
-    MessageBox.Show("Test");
+    action();
 });
 
 //推送广播
-Broadcast.PushBroadcast<Action>(Type, (action) =>
+Broadcast.PushBroadcast<Action>("T", () =>
 {
-     action();
+      //需要推送的函数
+      MessageBox.Show("Test");
 });
 ```
 
