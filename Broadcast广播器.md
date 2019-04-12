@@ -34,8 +34,22 @@ Broadcast.PushBroadcast(BroadcastType.Data, "Hello world");
 //卸载广播接收器
 Broadcast.UninstallBroadcast(BroadcastType.Data);
 ```
+## 2.单向通知广播(推送函数)
+```csharp
+//推送广播
+Broadcast.RegisterBroadcast<Action>(Type, (action) =>
+{
+     action();
+});
 
-## 2.双向广播(发布广播，并发布回传通道，适用于多个数据回传)
+//注册广播接收器
+Broadcast.RegisterBroadcast<Action>(Type, ()=>
+{
+    //需要推送的函数
+});
+```
+
+## 3.双向广播(发布广播，并发布回传通道，适用于多个数据回传)
 ```csharp
 //推送广播
 Broadcast.PushBroadcast<string,int>(BroadcastType.Data, "给我你们的ID?",(value)=> 
@@ -49,19 +63,5 @@ Broadcast.RegisterBroadcast<string, int>(BroadcastType.Data, (data, callBack) =>
    System.Console.WriteLine($"收到广播:{data}");
    //回发消息,数据类型为int
    callBack(10000);
-});
-```
-
-## 3.双向广播(发布广播，并接受回传信息,适用于单个数据回传)
-```csharp
-//推送广播
-int backId = Broadcast.PushBroadcast<string, int>(BroadcastType.Data, "给我你ID?");
-
-//注册广播接收器X，回传Int数据
-Broadcast.RegisterBroadcast<string, int>(BroadcastType.Data, (data) =>
-{
-     System.Console.WriteLine($"收到广播:{data}");
-     //回发消息,数据类型为int
-     return 10001;
 });
 ```
