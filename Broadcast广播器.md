@@ -39,14 +39,14 @@ Broadcast.UninstallBroadcast(Type);
 //注册广播接收器
 Broadcast.RegisterBroadcast<Action>("T", (action) =>
 {
-    action();
+     action();
 });
 
 //推送广播
 Broadcast.PushBroadcast<Action>("T", () =>
 {
-      //需要推送的函数
-      MessageBox.Show("Test");
+     //需要推送的函数
+     MessageBox.Show("Test");
 });
 ```
 
