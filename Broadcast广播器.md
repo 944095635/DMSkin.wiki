@@ -34,7 +34,7 @@ Broadcast.PushBroadcast(Type, "Hello world");
 //卸载广播接收器
 Broadcast.UninstallBroadcast(Type);
 ```
-## 2.单向通知广播(推送函数,可以利用Action<T>实现3中的回调函数)
+## 2.单向通知广播(推送函数,可以利用`Action<T>`实现3中的回调函数)
 ```csharp
 //推送广播
 Broadcast.RegisterBroadcast<Action>(Type, (action) =>
