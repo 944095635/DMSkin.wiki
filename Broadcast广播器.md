@@ -34,7 +34,7 @@ Broadcast.PushBroadcast(Type, "Hello world");
 //卸载广播接收器
 Broadcast.UninstallBroadcast(Type);
 ```
-## 2.单向通知广播(推送函数,可以利用`Action<T>`实现3中的回调函数)
+#### 单向通知广播(推送函数,可以利用`Action<T>`实现2中的回调函数)
 ```csharp
 //注册广播接收器
 Broadcast.RegisterBroadcast<Action>("T", (action) =>
@@ -50,7 +50,7 @@ Broadcast.PushBroadcast<Action>("T", () =>
 });
 ```
 
-## 3.双向广播(发布广播，并发布回调函数，适用于多个数据回传)
+## 2.双向广播(发布广播，并发布回调函数，适用于多个数据回传)
 ```csharp
 //推送广播
 Broadcast.PushBroadcast<string,int>(Type, "给我你们的ID?",(value)=> 
