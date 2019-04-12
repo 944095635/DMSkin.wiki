@@ -50,7 +50,7 @@ Broadcast.RegisterBroadcast<Action>(Type, ()=>
 });
 ```
 
-## 3.双向广播(发布广播，并发布回传通道，适用于多个数据回传)
+## 3.双向广播(发布广播，并发布回调函数，适用于多个数据回传)
 ```csharp
 //推送广播
 Broadcast.PushBroadcast<string,int>(Type, "给我你们的ID?",(value)=> 
