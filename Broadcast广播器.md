@@ -21,7 +21,6 @@ Broadcast.RegisterBroadcast(Type,()=>
 {
     System.Console.WriteLine($"收到广播");
 });
-```
 
 //注册广播通知-带参数
 Broadcast.RegisterBroadcast<string>(Type,(data)=> 
