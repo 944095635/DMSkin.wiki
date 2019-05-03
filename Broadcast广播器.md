@@ -17,6 +17,13 @@ protected override void OnStartup(StartupEventArgs e)
 #### 步骤2:在你需要广播通知的地方注册广播接收器
 ```csharp
 //注册广播通知
+Broadcast.RegisterBroadcast(Type,()=> 
+{
+    System.Console.WriteLine($"收到广播");
+});
+```
+
+//注册广播通知-带参数
 Broadcast.RegisterBroadcast<string>(Type,(data)=> 
 {
     System.Console.WriteLine($"收到广播:{data}");
@@ -26,6 +33,9 @@ Broadcast.RegisterBroadcast<string>(Type,(data)=>
 #### 步骤3:推送广播消息
 ```csharp
 //推送广播
+Broadcast.PushBroadcast(Type);
+
+//推送广播-带参数
 Broadcast.PushBroadcast(Type, "Hello world");
 ```
 
