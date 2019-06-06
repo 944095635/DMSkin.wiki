@@ -16,11 +16,16 @@ protected override void OnStartup(StartupEventArgs e)
 ## 步骤2：使用
 ```csharp
 //UI线程执行 
-Execute.OnUIThread(()=> 
+Execute.Run(()=> 
 {
-     //交给UI层去执行的东西,第二个参数代表是否阻塞线程等待UI层完成操作。
+     //交给UI层去执行的东西
+});
 
-},false);
+//UI线程执行-异步-不阻塞当前线程-但是频繁调用反而会造成UI线程阻塞 
+Execute.RunAsync(()=> 
+{
+     //交给UI层去执行的东西
+});
 ```
 
 
