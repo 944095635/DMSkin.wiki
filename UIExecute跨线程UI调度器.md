@@ -9,20 +9,20 @@
 protected override void OnStartup(StartupEventArgs e)
 {
     //初始化UI Dispatcher
-    Execute.InitializeWithDispatcher();
+    UIExecute.Initialize();
 }
 ```
 
 ## 步骤2：使用
 ```csharp
 //UI线程执行 
-Execute.Run(()=> 
+UIExecute.Run(()=> 
 {
      //交给UI层去执行的东西
 });
 
 //UI线程执行-异步-不阻塞当前线程-但是频繁调用反而会造成UI线程阻塞 
-Execute.RunAsync(()=> 
+UIExecute.RunAsync(()=> 
 {
      //交给UI层去执行的东西
 });
