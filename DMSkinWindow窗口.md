@@ -9,7 +9,7 @@
 #### 1-1.修改XAML中的根元素
 ```xml
 <DMSkin:DMSkinWindow
-xmlns:DMSkin="clr-namespace:DMSkin;assembly=DMSkin.Window"
+xmlns:DMSkin="clr-namespace:DMSkin;assembly=DMSkin"
 ```
 #### 1-2.去除.cs文件中的继承
 ```csharp
